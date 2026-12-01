@@ -1280,8 +1280,8 @@ QC().then(() => setTimeout(__bootMingConversion, 80)).catch(i => bM(i && i.stack
 
     html = must_replace(
         html,
-        '          <button class="btn m-only-narrow" data-act="controls">操作说明</button>\n        </div>',
-        '          <button class="btn m-only-narrow" data-act="controls">操作说明</button>\n        </div>\n'
+        '<h1 class="m-word">孤城残雪<span class="m-subtitle">崇祯十七年</span></h1>',
+        '<h1 class="m-word">孤城残雪<span class="m-subtitle">崇祯十七年</span></h1>\n'
         '        <div class="m-repo-bar"><span>GitHub 仓库：</span><a href="https://github.com/ShowiBin/gucheng-canxue" target="_blank" rel="noopener">https://github.com/ShowiBin/gucheng-canxue</a></div>',
         "Add GitHub repository link badge to home screen menu",
     )
