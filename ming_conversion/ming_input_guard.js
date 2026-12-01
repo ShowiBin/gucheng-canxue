@@ -37,6 +37,10 @@ window.installMingInputGuard = function (G) {
   }
 
   async function lockKeyboard() {
+    if (document.body.classList.contains("ming-mobile-mode")) {
+      locked = false;
+      return false;
+    }
     if (!document.fullscreenElement) {
       locked = false;
       return false;
@@ -58,7 +62,7 @@ window.installMingInputGuard = function (G) {
   }
 
   async function enterFullscreenAndLock() {
-    if (isAuto) return false;
+    if (isAuto || document.body.classList.contains("ming-mobile-mode")) return false;
     const target = document.documentElement || document.getElementById("app");
     if (!target) return false;
     try {
@@ -129,9 +133,9 @@ window.installMingInputGuard = function (G) {
       if (btn) enterFullscreenAndLock();
     }, { capture: false });
 
-    // Warn before closing/reloading tab mid-battle when outside fullscreen lock
+    // Warn before closing/reloading tab mid-battle when outside fullscreen lock (desktop only)
     window.addEventListener("beforeunload", (e) => {
-      if (isPlaying()) {
+      if (isPlaying() && !document.body.classList.contains("ming-mobile-mode")) {
         e.preventDefault();
         e.returnValue = "";
       }

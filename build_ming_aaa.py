@@ -497,6 +497,7 @@ return { GLTFLoader, SkeletonUtils };
     relic_js = (MING_DIR / "ming_relic_ui.js").read_text(encoding="utf-8")
     demo_js = (MING_DIR / "ming_demo_driver.js").read_text(encoding="utf-8")
     input_guard_js = (MING_DIR / "ming_input_guard.js").read_text(encoding="utf-8")
+    mobile_js = (MING_DIR / "ming_mobile_controls.js").read_text(encoding="utf-8")
 
     # 3A. Remove modern white zebra crosswalks & yellow road markings from ground shader (keep puddles & stone cracks!)
     old_paint = (
@@ -1253,7 +1254,7 @@ J3(_i);eb(_i);sb(_i);
 
     boot_hook = """
 // === LATE MING TOTAL CONVERSION MODULES ===
-""" + "\n".join([loaders_js, asset_loader_js, narrative_js, world_js, enemies_js, weapons_js, audio_js, relic_js, input_guard_js, demo_js]) + """
+""" + "\n".join([loaders_js, asset_loader_js, narrative_js, world_js, enemies_js, weapons_js, audio_js, relic_js, input_guard_js, mobile_js, demo_js]) + """
 function __bootMingConversion() {
   const G = window.__G;
   if (!G || !G.scene || !G.events || !G.level) {
@@ -1268,6 +1269,7 @@ function __bootMingConversion() {
   try { window.installMingAudioScore(G); } catch (e) { console.warn("[ming] audio score error:", e); }
   try { window.installMingRelicUI(G); } catch (e) { console.warn("[ming] relic ui error:", e); }
   try { window.installMingInputGuard(G); } catch (e) { console.warn("[ming] input guard error:", e); }
+  try { window.installMingMobileControls(G); } catch (e) { console.warn("[ming] mobile controls error:", e); }
   try { window.installMingDemoDriver(G); } catch (e) { console.warn("[ming] demo driver error:", e); }
 }
 QC().then(() => setTimeout(__bootMingConversion, 80)).catch(i => bM(i && i.stack || i));
