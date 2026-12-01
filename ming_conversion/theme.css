@@ -1,0 +1,444 @@
+/* ==========================================================================
+   《孤城残雪 · 崇祯十七年》 Late Ming Ink-Wash, Forged-Iron & Cinnabar Theme
+   Overrides sci-fi cyan/neon styling while preserving layout ergonomics.
+   ========================================================================== */
+:root {
+  --ming-ink: rgba(11, 13, 18, 0.9);
+  --ming-paper: #efe4cd;
+  --ming-gold: #d6a955;
+  --ming-gold-dim: rgba(214, 169, 85, 0.36);
+  --ming-crimson: #9e2920;
+  --ming-crimson-glow: rgba(176, 46, 36, 0.48);
+  --ming-serif: "Noto Serif SC", "Songti SC", "KaiTi", "STKaiti", "SimSun", Georgia, serif;
+}
+
+html, body, #ui, .m-screen, .hud {
+  font-family: var(--ming-serif) !important;
+}
+
+/* Boot Screen */
+#boot {
+  background: radial-gradient(circle at 50% 40%, #1d1514 0%, #090b0f 100%) !important;
+}
+#boot .boot-mark {
+  color: var(--ming-paper) !important;
+  letter-spacing: 10px !important;
+  text-shadow: 0 0 28px rgba(180, 48, 36, 0.65) !important;
+}
+#boot .boot-bar i {
+  background: linear-gradient(90deg, var(--ming-crimson), var(--ming-gold)) !important;
+}
+
+/* Title & Cards */
+.m-word {
+  color: var(--ming-paper) !important;
+  letter-spacing: 6px !important;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.88) !important;
+}
+.m-subtitle {
+  background: var(--ming-crimson) !important;
+  color: #faeed7 !important;
+  border: 1px solid #d98874 !important;
+  letter-spacing: 3px !important;
+  padding: 2px 10px !important;
+}
+.m-tag {
+  background: var(--ming-crimson) !important;
+  color: #f9ebd2 !important;
+  border-color: var(--ming-gold-dim) !important;
+}
+.m-card, .ppk-menu-scroll, .m-legend, .loc-card {
+  background: rgba(13, 15, 20, 0.88) !important;
+  border-color: var(--ming-gold-dim) !important;
+}
+.btn.primary {
+  background: linear-gradient(135deg, #8e231c, #59140f) !important;
+  border-color: var(--ming-gold) !important;
+  color: #fbf0db !important;
+}
+.btn.primary:hover {
+  box-shadow: 0 0 22px var(--ming-crimson-glow) !important;
+}
+.ppk-ch-btn.on, .ppk-diff-btn.on, .ppk-skin-card.on {
+  border-color: var(--ming-gold) !important;
+  background: rgba(158, 41, 32, 0.24) !important;
+}
+
+/* HUD: Radar, Boss, Arsenal, Subtitle */
+.h-minimap {
+  border-color: var(--ming-gold-dim) !important;
+  background: rgba(10, 12, 17, 0.86) !important;
+}
+.h-mm-zone {
+  color: var(--ming-gold) !important;
+}
+.h-boss {
+  border-color: rgba(186, 54, 42, 0.7) !important;
+  background: rgba(14, 12, 16, 0.88) !important;
+}
+.h-boss-name {
+  color: #f7c7ab !important;
+}
+.h-arsenal-slot.on {
+  border-color: var(--ming-gold) !important;
+  background: rgba(158, 41, 32, 0.3) !important;
+}
+.h-slot.gren.emp, .h-slot.arc {
+  border-color: rgba(212, 92, 54, 0.45) !important;
+  color: rgba(244, 174, 108, 0.9) !important;
+}
+.h-slot.gren.emp.on, .h-slot.arc.on {
+  border-color: var(--ming-gold) !important;
+  background: rgba(158, 41, 32, 0.34) !important;
+  color: #ffe8c2 !important;
+}
+
+/* Radio Subtitle & Status Toast positioned cleanly with zero overlap */
+.comms {
+  bottom: 98px !important;
+}
+.h-radio {
+  background: rgba(11, 13, 18, 0.86) !important;
+  border-top: 1px solid var(--ming-gold-dim) !important;
+  border-bottom: 1px solid var(--ming-gold-dim) !important;
+  border-left: 3px solid var(--ming-crimson) !important;
+  padding: 6px 14px !important;
+}
+.h-msg {
+  bottom: auto !important;
+  top: 108px !important;
+  background: rgba(14, 14, 18, 0.86) !important;
+  border: 1px solid var(--ming-gold-dim) !important;
+  padding: 5px 14px !important;
+}
+
+/* Relic Prompt & Counter Badge */
+#ming-relic-hud {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 42;
+  background: rgba(12, 14, 20, 0.84);
+  border: 1px solid var(--ming-gold-dim);
+  color: var(--ming-paper);
+  padding: 6px 13px;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  pointer-events: none;
+  display: none;
+}
+#ming-relic-hud b {
+  color: var(--ming-gold);
+}
+
+/* Explicit Live Story Context Tracker (left above HP bar, clear of minimap/comms) */
+#ming-story-hud {
+  position: fixed;
+  left: 18px;
+  bottom: 86px;
+  width: 282px;
+  z-index: 41;
+  background: rgba(13, 14, 19, 0.84);
+  border-left: 3px solid var(--ming-crimson);
+  border-top: 1px solid var(--ming-gold-dim);
+  border-right: 1px solid rgba(214, 169, 85, 0.18);
+  border-bottom: 1px solid rgba(214, 169, 85, 0.18);
+  padding: 8px 12px;
+  color: #efe2c8;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+#ming-story-hud .ms-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ming-gold);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
+  margin-bottom: 3px;
+}
+#ming-story-hud .ms-tag kbd {
+  background: rgba(214, 169, 85, 0.2);
+  border: 1px solid var(--ming-gold-dim);
+  padding: 0 5px;
+  font-size: 10.5px;
+  color: #ffe8b8;
+}
+#ming-story-hud .ms-line {
+  color: #e6dac4;
+}
+
+/* Milestone Story Beat Banner (Top Center under Compass) */
+#ming-beat-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 45;
+  max-width: min(620px, 86vw);
+  padding: 8px 22px;
+  background: linear-gradient(90deg, rgba(16, 13, 12, 0.92), rgba(74, 22, 18, 0.92), rgba(16, 13, 12, 0.92));
+  border-top: 1px solid var(--ming-gold);
+  border-bottom: 1px solid var(--ming-gold);
+  color: #ffeec8;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+}
+#ming-beat-banner.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#ming-relic-prompt {
+  position: fixed;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  background: rgba(14, 14, 18, 0.92);
+  border: 1px solid var(--ming-gold);
+  color: #ffefc8;
+  padding: 7px 18px;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  pointer-events: none;
+  display: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+/* Antique Scroll Modal (Historical Relics, Story Briefings & Epilogue) */
+#ming-relic-modal, #ming-epilogue-modal, #ming-story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  background: rgba(7, 8, 12, 0.84);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#ming-relic-modal.open, #ming-epilogue-modal.open, #ming-story-modal.open {
+  display: flex;
+}
+.ming-story-sec {
+  margin-bottom: 13px;
+  padding: 10px 14px;
+  background: rgba(12, 10, 9, 0.45);
+  border-left: 3px solid var(--ming-gold-dim);
+}
+.ming-story-sec h4 {
+  margin: 0 0 5px 0;
+  font-size: 13px;
+  color: var(--ming-gold);
+  letter-spacing: 1.4px;
+}
+.ming-story-sec p, .ming-story-sec li {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #eadcc1;
+}
+.ming-story-sec ul {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+.ming-cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.ming-cast-item {
+  background: rgba(20, 16, 13, 0.72);
+  border: 1px solid rgba(214, 169, 85, 0.25);
+  padding: 7px 10px;
+  font-size: 12.2px;
+  line-height: 1.55;
+}
+.ming-cast-item b {
+  color: #ffd88d;
+}
+.ming-scroll-card {
+  width: min(620px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #2a2118 0%, #1b1611 100%);
+  border: 1px solid #c59b52;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(0, 0, 0, 0.45);
+  padding: 26px 32px;
+  color: #efe2c8;
+}
+.ming-scroll-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(214, 169, 85, 0.3);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.ming-scroll-title {
+  margin: 0;
+  font-size: 21px;
+  color: var(--ming-gold);
+  letter-spacing: 2px;
+}
+.ming-scroll-meta {
+  font-size: 12px;
+  color: #b7a88e;
+  margin-top: 4px;
+}
+.ming-seal-stamp {
+  background: var(--ming-crimson);
+  color: #faecd2;
+  border: 1px solid #d68574;
+  padding: 4px 10px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+.ming-scroll-body {
+  white-space: pre-wrap;
+  line-height: 1.95;
+  font-size: 15px;
+  color: #eadcc1;
+}
+.ming-scroll-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.ming-scroll-btn {
+  padding: 8px 20px;
+  background: rgba(158, 41, 32, 0.85);
+  border: 1px solid var(--ming-gold);
+  color: #fff3da;
+  font-family: var(--ming-serif);
+  font-size: 14px;
+  cursor: pointer;
+}
+.ming-scroll-btn:hover {
+  filter: brightness(1.14);
+}
+
+/* Visceral Hitmarker, Damage Numbers & Kill Banner */
+#ming-combat-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 46;
+  overflow: hidden;
+}
+#ming-hitmarker {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  transition: transform 0.08s ease-out, opacity 0.14s ease-out;
+}
+#ming-hitmarker::before, #ming-hitmarker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 2.5px;
+  background: #f8f0dc;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
+}
+#ming-hitmarker::before { transform: translate(-50%, -50%) rotate(45deg); }
+#ming-hitmarker::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+#ming-hitmarker.on {
+  opacity: 0.96;
+  transform: translate(-50%, -50%) scale(1.0);
+}
+#ming-hitmarker.crit::before, #ming-hitmarker.crit::after {
+  background: #ff4e2a;
+  height: 3.2px;
+  width: 30px;
+  box-shadow: 0 0 12px rgba(255, 86, 36, 0.95);
+}
+#ming-hitmarker.crit.on {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+.ming-dmg-pop {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  font-family: var(--ming-serif);
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff3da;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.7);
+  animation: mingDmgFloat 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  white-space: nowrap;
+}
+.ming-dmg-pop.crit {
+  font-size: 24px;
+  color: #ffb84d;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 16px rgba(220, 42, 24, 0.95);
+}
+@keyframes mingDmgFloat {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
+  25%  { opacity: 1; transform: translate(-50%, -70%) scale(1.0); }
+  100% { opacity: 0; transform: translate(-50%, -145%) scale(0.92); }
+}
+#ming-kill-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24%;
+  transform: translateX(-50%);
+  padding: 5px 18px;
+  background: linear-gradient(90deg, transparent, rgba(118, 22, 16, 0.86) 22%, rgba(118, 22, 16, 0.86) 78%, transparent);
+  border-top: 1px solid rgba(214, 169, 85, 0.65);
+  border-bottom: 1px solid rgba(214, 169, 85, 0.65);
+  color: #ffe8ba;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+  white-space: nowrap;
+}
+#ming-kill-toast.on {
+  opacity: 1;
+}
+
+/* Home Screen GitHub Repository Badge */
+.m-repo-bar {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(12, 13, 18, 0.78);
+  border: 1px solid rgba(214, 169, 85, 0.36);
+  border-left: 3px solid var(--ming-crimson);
+  font-size: 12px;
+  color: #cbbda2;
+  letter-spacing: 0.4px;
+  pointer-events: auto;
+}
+.m-repo-bar a {
+  color: #f4d28b;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(244, 210, 139, 0.45);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.m-repo-bar a:hover {
+  color: #fff2cf;
+  border-bottom-color: #fff2cf;
+}
