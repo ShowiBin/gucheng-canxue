@@ -1278,11 +1278,6 @@ QC().then(() => setTimeout(__bootMingConversion, 80)).catch(i => bM(i && i.stack
         raise RuntimeError("Could not locate QC().catch(...) bottom bootstrap in upstream HTML")
     html = html.replace(target_boot, boot_hook + "\n})();", 1)
 
-    # 4. Write index.html & dist/gucheng-canxue-aaa.html
-    OUT_INDEX.write_text(html, encoding="utf-8")
-    DIST_OUT.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(OUT_INDEX, DIST_OUT)
-
     html = must_replace(
         html,
         '          <button class="btn m-only-narrow" data-act="controls">操作说明</button>\n        </div>',
@@ -1290,6 +1285,11 @@ QC().then(() => setTimeout(__bootMingConversion, 80)).catch(i => bM(i && i.stack
         '        <div class="m-repo-bar"><span>GitHub 仓库：</span><a href="https://github.com/ShowiBin/gucheng-canxue" target="_blank" rel="noopener">https://github.com/ShowiBin/gucheng-canxue</a></div>',
         "Add GitHub repository link badge to home screen menu",
     )
+
+    # 4. Write index.html & dist/gucheng-canxue-aaa.html
+    OUT_INDEX.write_text(html, encoding="utf-8")
+    DIST_OUT.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(OUT_INDEX, DIST_OUT)
 
     # 5. Audit leftover sci-fi strings
     leftover_checks = ["ppk港区", "四号泊位", "深水中枢", "船坞总装厂", "深渊地热环站", "ppk突击小队", "火麒麟", "ppk渊龙", "ppk巨像", "导弹巢已被摧毁", "咽喉聚变核心暴露", "地热激光形态", "超载护盾"]
